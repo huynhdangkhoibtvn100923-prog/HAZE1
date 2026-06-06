@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAZE - Thắp Hương Thơm, Chữa Lành Cảm Xúc</title>
+    <!-- Sử dụng font chữ thanh lịch cho nét truyền thống, thư giãn -->
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?fam…;0,700;1,400&family=Quicksand:wght@300;400;500&display=swap)" rel="stylesheet">
+    
+    <style>
+        /* CÀI ĐẶT CHUNG */
+        :root {
+            --primary-bg: #f9f6f0;
+            --text-dark: #3a4033;
+            --accent-green: #5a6e4d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ĐIỀU HƯỚNG */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(249, 246, 240, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e0dcd3;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #5c181f; /* Màu đỏ đô lấy từ logo trên ảnh */
+            letter-spacing: 5px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* PHẦN SẢN PHẨM */
+        .products-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: var(--accent-green);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            text-align: center;
+            opacity: 0; /* Cho hiệu ứng scroll */
+            transform: translateY(30px);
+        }
+
+        .product-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 350px;
+overflow: hidden;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* Hiệu ứng zoom nhẹ ảnh khi hover */
+        .product-card:hover .product-image-container img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Hiệu ứng nhấp nháy cho ngọn lửa tưởng tượng */
+        .scent-desc {
+            color: #666;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* PHẦN NHÀ SÁNG LẬP */
+        .founders-section {
+            background-color: #ededdd; /* Màu xanh mộc nhạt */
+            padding: 60px 20px;
+        }
+
+        .founders-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .founder-list {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .founder {
+            background: rgba(255,255,255,0.6);
+            padding: 30px;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-green);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            /* Hiệu ứng float (bồng bềnh) liên tục cho các founder */
+            animation: float 4s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .founder.show {
+            opacity: 1;
+        }
+
+        /* Delay animation để từng founder bay lên lệch nhịp nhau */
+        .founder:nth-child(1) { animation-delay: 0s; }
+        .founder:nth-child(2) { animation-delay: 1s; }
+        .founder:nth-child(3) { animation-delay: 2s; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--text-dark);
+            color: #fff;
+        }
+
+        /* KHUNG KEYFRAMES (HIỆU ỨNG TỰ ĐỘNG) */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HAZE</h1>
+        <p>“Thắp hương thơm, chữa lành cảm xúc.”</p>
+    </header>
+
+    <section class="products-section">
+        <h2 class="section-title">Bộ Sưu Tập Nến Thơm</h2>
+        
+        <div class="product-grid">
+            <!-- Sản phẩm 1 -->
+            <div class="product-card reveal">
+                <div class="product-image-container">
+                    <img src="hoa-nhai.png" alt="Nến thơm Hoa Nhài">
+                </div>
+                <div class="product-info">
+                    <h3>Hoa Nhài</h3>
+                    <p class="scent-desc">Hương thanh nhẹ, yên bình.</p>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="product-card reveal" style="transition-delay: 0.1s;">
+                <div class="product-image-container">
+                    <img src="hoa-hong.png" alt="Nến thơm Hoa Hồng">
+                </div>
+                <div class="product-info">
+                    <h3>Hoa Hồng</h3>
+                    <p class="scent-desc">Hương ngọt dịu, thư giãn.</p>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="product-card reveal" style="transition-delay: 0.2s;">
+                <div class="product-image-container">
+                    <img src="linh-lan.png" alt="Nến thơm Hoa Linh Lan">
+                </div>
+                <div class="product-info">
+                    <h3>Linh Lan</h3>
+                    <p class="scent-desc">Hương dịu dàng, thanh khiết.</p>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 4 -->
+            <div class="product-card reveal" style="transition-delay: 0.3s;">
+                <div class="product-image-container">
+                    <img src="oai-huong.png" alt="Nến thơm Oải Hương">
+                </div>
+                <div class="product-info">
+                    <h3>Oải Hương</h3>
+                    <p class="scent-desc">Hương thanh nhẹ, giảm căng thẳng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="founders-section">
+        <div class="founders-container">
+            <h2 class="section-title">Những Người Sáng Lập HAZE</h2>
+            <div class="founder-list">
+                <div class="founder reveal-founder">La Hoàng Phi</div>
+                <div class="founder reveal-founder">Lê Phương Nam</div>
+                <div class="founder reveal-founder">Huỳnh Đăng Khôi</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 HAZE Candle. Lắng đọng mọi khoảnh khắc.</p>
+    </footer>
+
+    <!-- JavaScript để xử lý hiệu ứng hiện ra khi cuộn chuột tới -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hiệu ứng cho các sản phẩm
+const productCards = document.querySelectorAll('.reveal');
+            // Hiệu ứng cho các nhà sáng lập
+            const founders = document.querySelectorAll('.reveal-founder');
+
+            const observerOptions = {
+                threshold: 0.2, // Phần tử hiện ra 20% thì kích hoạt hiệu ứng
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const elementObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target); // Chỉ chạy 1 lần
+                    }
+                });
+            }, observerOptions);
+
+            productCards.forEach(card => elementObserver.observe(card));
+            founders.forEach(founder => elementObserver.observe(founder));
+        });
+    </script>
+</body>
+</html>
